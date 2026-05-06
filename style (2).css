@@ -108,6 +108,51 @@ body.dark .dark-btn {
   transition: color 0.3s;
 }
 
+/* ── 역량 카드 ── */
+.skill-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #f5f4f0;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #3a3834;
+  font-family: 'Noto Serif KR', serif;
+  letter-spacing: 0.01em;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+.skill-card:hover {
+  background: #eae8e2;
+  transform: translateX(3px);
+}
+
+.skill-icon {
+  width: 18px;
+  height: 18px;
+  color: #5a7fa8;
+  flex-shrink: 0;
+}
+
+body.dark .skill-card {
+  background: #222019;
+  color: #c0bdb8;
+}
+body.dark .skill-card:hover {
+  background: #2e2c28;
+  color: #f0ede8;
+}
+body.dark .skill-icon {
+  color: #7a9fc8;
+}
+
 /* ── 연락처 ── */
 .contacts {
   display: flex;

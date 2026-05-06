@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gang — 웹 명함</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="card">
+
+  <!-- 프로필 이미지 -->
+  <div class="avatar-wrap">
+    <img class="avatar" src="./meow.jpg" alt="프로필 사진"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="avatar-placeholder" style="display:none;">gang</div>
+  </div>
+
+  <!-- 이름 -->
+  <h1 class="name fade-item">gange</h1>
+
+  <!-- 직함 -->
+  <p class="role fade-item">웹 프론트엔드 개발자</p>
+
+  <!-- 이메일 -->
+  <div class="contacts fade-item">
+    <a class="contact-row" href="mailto:gang@example.com">
+      <span class="contact-icon">✉</span>
+      <span>gang@example.com</span>
+    </a>
+  </div>
+
+  <!-- 이메일 복사 버튼 -->
+  <button class="copy-btn fade-item" data-copy="gang@example.com">이메일 복사</button>
+
+  <!-- GitHub · LinkedIn -->
+  <div class="links fade-item">
+    <a class="link-btn" href="https://github.com/gang" target="_blank" rel="noopener">GitHub</a>
+    <a class="link-btn" href="https://linkedin.com/in/gang" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <!-- 다크모드 전환 버튼 -->
+  <button class="dark-btn fade-item" id="darkToggle">다크모드 전환</button>
+
+  <!-- 슬라이드쇼 -->
+  <div class="slideshow-wrap fade-item">
+    <div class="slideshow-track" id="slideshowTrack">
+      <div class="slide"><img src="./image1.jpg" alt="슬라이드 1" /></div>
+      <div class="slide"><img src="./image2.jpg" alt="슬라이드 2" /></div>
+      <div class="slide"><img src="./image3.jpg" alt="슬라이드 3" /></div>
+    </div>
+  </div>
+  <div class="slideshow-dots fade-item">
+    <button class="dot active" data-index="0"></button>
+    <button class="dot" data-index="1"></button>
+    <button class="dot" data-index="2"></button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+</body>
+</html>

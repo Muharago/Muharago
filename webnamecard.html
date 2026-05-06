@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 — 웹 명함</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f4f0;
+      font-family: 'Noto Serif KR', serif;
+      padding: 24px;
+    }
+
+    /* ── 카드 ── */
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+      padding: 48px 40px 40px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: fadeUp 0.6s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 프로필 이미지 ── */
+    .avatar-wrap {
+      margin: 0 auto 24px;
+      width: 110px;
+      height: 110px;
+      position: relative;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid #eeece8;
+    }
+
+    .avatar-placeholder {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #e8e6e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 28px;
+      color: #aaa8a0;
+      border: 3px solid #eeece8;
+    }
+
+    /* ── 이름 ── */
+    .name {
+      font-size: 26px;
+      font-weight: 600;
+      color: #1a1916;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    /* ── 직함 ── */
+    .role {
+      font-size: 13px;
+      color: #9a9890;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+
+    /* ── 구분선 ── */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #e8e6e0;
+      margin: 0 auto 24px;
+    }
+
+    /* ── 연락처 목록 ── */
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #3a3834;
+      font-size: 14px;
+      transition: color 0.18s;
+    }
+    .contact-row:hover { color: #111; }
+
+    .contact-icon {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ── 링크 버튼 ── */
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 1px solid #e0ded8;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #5a7fa8;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .link-btn:hover {
+      background: #f0f4f8;
+      border-color: #b8cfe0;
+      color: #2e5f8a;
+    }
+
+    /* ── 클립보드 토스트 ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: #1a1916; color: #f5f4f0;
+      font-family: 'DM Mono', monospace; font-size: 12px;
+      padding: 10px 20px; border-radius: 100px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── 스크롤 페이드인 ── */
+    .fade-item {
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-item.visible { opacity: 1; transform: translateY(0); }
+
+    .contact-row[data-copy] { cursor: pointer; }
+    .contact-row[data-copy]::after {
+      content: '복사';
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      color: #c0beb8; margin-left: 4px;
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .contact-row[data-copy]:hover::after { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ✅ 수정: src를 본인 이미지 파일명 또는 URL로 교체 -->
+  <div class="avatar-wrap">
+    <img class="avatar" src="https://cdn.pixabay.com/photo/2018/05/26/03/17/cat-3430571_1280.jpg" alt="프로필 사진"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+    <div class="avatar-placeholder" style="display:none;">홍</div>
+  </div>
+
+  <!-- ✅ 수정: 이름 -->
+  <h1 class="name fade-item">홍길동</h1>
+
+  <!-- ✅ 수정: 직함 -->
+  <p class="role fade-item">웹 프론트엔드 개발자</p>
+
+  <div class="divider fade-item"></div>
+
+  <!-- ✅ 수정: href와 data-copy를 실제 이메일·전화번호로 교체 -->
+  <div class="contacts fade-item">
+    <a class="contact-row" href="mailto:hong@example.com" data-copy="hong@example.com">
+      <span class="contact-icon">✉</span>
+      <span>hong@example.com</span>
+    </a>
+    <a class="contact-row" href="tel:01012345678" data-copy="010-1234-5678">
+      <span class="contact-icon">📞</span>
+      <span>010-1234-5678</span>
+    </a>
+  </div>
+
+  <!-- ✅ 수정: GitHub·LinkedIn URL 교체 -->
+  <div class="links fade-item">
+    <a class="link-btn" href="https://github.com/honggildong" target="_blank" rel="noopener">GitHub</a>
+    <a class="link-btn" href="https://linkedin.com/in/honggildong" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      navigator.clipboard.writeText(el.dataset.copy)
+        .then(() => showToast(el.dataset.copy + ' 복사됨 ✓'))
+        .catch(() => showToast('복사 실패 — 직접 선택해주세요'));
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  const fadeTargets = document.querySelectorAll('.fade-item');
+  fadeTargets.forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.1) + 's';
+    observer.observe(el);
+  });
+
+  window.addEventListener('load', () => {
+    fadeTargets.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
